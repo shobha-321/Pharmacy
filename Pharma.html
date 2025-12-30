@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PharmaCare — Online Pharmacy</title>
+
+ 
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#0ea5a3;
+      --accent-2:#0b7285;
+      --danger:#ef4444;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 6px 18px rgba(19,24,33,0.06);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg, #f6f8fb 0%, #eef2f7 100%);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo {
+      width:56px;height:56px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:800;
+      box-shadow:var(--shadow);
+      font-family: "Playfair Display", serif;
+      font-size:20px;
+    }
+    .brand h1{margin:0;font-size:18px;}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    .controls{
+      display:flex;gap:12px;align-items:center;
+    }
+    .search{
+      display:flex;align-items:center;background:var(--card);padding:8px 12px;border-radius:12px;box-shadow:var(--shadow);
+    }
+    .search input{
+      border:0;outline:0;background:transparent;font-size:14px;width:260px;
+    }
+    .category-select{
+      background:var(--card);padding:8px;border-radius:10px;box-shadow:var(--shadow);border:0;
+      font-size:14px;
+    }
+    .cart-btn{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:8px 12px;border-radius:10px;border:0;cursor:pointer;box-shadow:var(--shadow);
+      display:flex;gap:8px;align-items:center;font-weight:600;
+    }
+
+    .main{
+      display:grid;
+      grid-template-columns: 320px 1fr 360px;
+      gap:20px;
+      align-items:start;
+    }
+
+    .sidebar{
+      background:var(--card);
+      padding:16px; border-radius:14px;box-shadow:var(--shadow);
+      height:fit-content;
+    }
+    .sidebar h3{margin:0 0 12px 0}
+    .category-list{display:flex;flex-direction:column;gap:8px}
+    .category-list button{
+      border:0;background:#f8fafc;padding:10px;border-radius:10px;text-align:left;cursor:pointer;font-weight:600;color:#0f172a;
+    }
+    .price-range{display:flex;gap:8px;margin-top:12px}
+    .price-range input{width:100%;}
+
+    .hero{
+      background: linear-gradient(180deg, rgba(14,165,163,0.06), rgba(11,114,133,0.03));
+      padding:18px;border-radius:14px;display:flex;gap:18px;align-items:center;
+      margin-bottom:16px;
+    }
+    .hero .left{
+      flex:1;
+    }
+    .hero h2{
+      margin:0;font-family:"Playfair Display", serif;font-size:28px;line-height:1.06;
+      display:inline-block;
+      cursor:default;
+      letter-spacing:0.2px;
+    }
+    .hero p{margin:10px 0 0 0;color:var(--muted)}
+
+    /* product grid */
+    .products{
+      display:grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+      gap:16px;
+    }
+    .card{
+      background:var(--card);padding:12px;border-radius:12px;box-shadow:0 8px 22px rgba(16,24,40,0.06);
+      display:flex;flex-direction:column;gap:8px;transition:transform .18s ease;
+    }
+    .card:hover{transform:translateY(-6px)}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:10px}
+    .card .meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .card h4{margin:0;font-size:15px}
+    .card p{margin:0;font-size:13px;color:var(--muted)}
+    .tag{font-size:12px;padding:6px;border-radius:8px;background:#f1f5f9;color:#0f172a;font-weight:600}
+
+    .price-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .price{font-weight:800}
+    .add{
+      border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;padding:8px 10px;border-radius:10px;cursor:pointer;font-weight:700;
+    }
+
+    /* Right cart column */
+    .cart{
+      background:var(--card);padding:16px;border-radius:14px;box-shadow:var(--shadow);
+      height:fit-content;
+    }
+    .cart h3{margin:0 0 12px 0}
+    .cart-list{display:flex;flex-direction:column;gap:10px}
+    .cart-item{display:flex;gap:12px;align-items:center}
+    .cart-item img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+    .qty{display:inline-flex;align-items:center;gap:8px}
+    .qty button{border:0;background:#eef2f7;padding:6px;border-radius:6px;cursor:pointer}
+    .checkout{margin-top:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:10px;border-radius:10px;border:0;width:100%;font-weight:800;cursor:pointer}
+
+    footer{margin-top:20px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* small screens */
+    @media (max-width:1050px){
+      .main{grid-template-columns: 1fr; padding-bottom:60px}
+      .cart{order:3}
+      .sidebar{order:2}
+    }
+
+    /* overwriting / scramble cursor hint */
+    .hint{font-size:12px;color:var(--muted);margin-top:8px}
+    /* subtle product badge */
+    .badge{position:absolute;background:#fff;padding:6px;border-radius:8px;box-shadow:var(--shadow);font-weight:700;font-size:12px;top:10px;left:10px}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo">PC</div>
+      <div>
+        <h1>PharmaCare</h1>
+        <p>Trusted medicines — fast delivery</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="opacity:.6"><path d="M21 21l-4.35-4.35" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="11" cy="11" r="6" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></circle></svg>
+        <input id="searchBox" placeholder="Search medicines (e.g. paracetamol, cough syrup)" />
+      </div>
+
+      <select id="categoryFilter" class="category-select" title="Filter by category">
+        <option value="All">All categories</option>
+        <option>Tablet</option>
+        <option>Capsule</option>
+        <option>Syrup</option>
+        <option>Ointment</option>
+        <option>Cream</option>
+        <option>Drop</option>
+        <option>Injection</option>
+      </select>
+
+      <button id="openCart" class="cart-btn">🧾 Cart (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- left sidebar -->
+    <aside class="sidebar">
+      <h3>Shop by category</h3>
+      <div class="category-list" id="categoryList">
+        <button data-cat="All">All</button>
+        <button data-cat="Tablet">Tablets</button>
+        <button data-cat="Capsule">Capsules</button>
+        <button data-cat="Syrup">Syrups</button>
+        <button data-cat="Cream">Creams</button>
+        <button data-cat="Ointment">Ointments</button>
+        <button data-cat="Drop">Drops</button>
+        <button data-cat="Injection">Injectables</button>
+      </div>
+
+      <div style="margin-top:14px">
+        <h3>Quick help</h3>
+        <p style="margin:0;color:var(--muted)">Need a prescription? Upload or contact our support. Free consultation on select meds.</p>
+      </div>
+    </aside>
+
+    <!-- center column: hero + products -->
+    <section>
+      <div class="hero">
+        <div class="left">
+          <!-- Hero heading with overwrite / scramble effect -->
+          <h2 id="heroTitle" data-text="Your trusted online pharmacy — medicine delivered safely">Your trusted online pharmacy — medicine delivered safely</h2>
+          <div class="hint">Hover or move your cursor over the heading to see the "overwriting" scramble effect ✨</div>
+        </div>
+        <div style="width:220px;display:flex;align-items:center;justify-content:center">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOPd8n8HRSxbRp7nTNf4t7us3YRgEsUZL1KA&s">
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <h3 style="margin:0">All Products</h3>
+        <div style="color:var(--muted);font-size:13px">Showing <span id="resultCount">0</span> items</div>
+      </div>
+
+      <div class="products" id="productsGrid">
+        <!-- product cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- right column: cart -->
+    <aside class="cart" id="cartPanel">
+      <h3>Your Cart</h3>
+      <div class="cart-list" id="cartList">
+        <div style="color:var(--muted)">Cart is empty — add medicines to get started.</div>
+      </div>
+      <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:13px;color:var(--muted)">Subtotal</div>
+          <div style="font-weight:800;font-size:18px" id="cartTotal">₹0.00</div>
+        </div>
+        <button class="checkout" id="checkoutBtn">Checkout</button>
+      </div>
+      <div style="margin-top:10px;color:var(--muted);font-size:13px">We deliver across [Your city]. For urgent medicines choose same-day delivery option during checkout.</div>
+    </aside>
+  </main>
+
+  <footer>
+    © <span id="year"></span> PharmaCare — Always read labels. If required consult your doctor or pharmacist.
+  </footer>
+
+  <script>
+    const products = [
+      { id: 'p001', name: 'Paracetamol 500mg', price: 49, type: 'Tablet', img: 'https://static.meds.cvpharmacy.in/wp-content/uploads/2024/07/8014_5084ba5b-f240-4b03-970a-7363a0638016_5084ba5b-f240-4b03-970a-7363a0638016-1.jpg', desc: 'Pain & fever relief. 10 tablets' },
+      { id: 'p002', name: 'Amoxicillin 250mg', price: 89, type: 'Capsule', img: 'https://assets.sayacare.in/api/images/product_image/large_image/44/44/Amoxicillin-250-mg-Capsule_1.webp', desc: 'Antibiotic capsules. 10 capsules' },
+      { id: 'p003', name: 'Cough Syrup (HoneyFlu)', price: 129, type: 'Syrup', img: 'https://aarogyamthewellnessstore.com/cdn/shop/products/HoneydilCoughSyrup100mlListing05.jpg?v=1690014894&width=1920', desc: 'Relieves cough & chest congestion. 100ml' },
+      { id: 'p004', name: 'Ibuprofen 200mg', price: 59, type: 'Tablet', img: 'https://cpimg.tistatic.com/10711748/b/4/Ibuprofen-200mg-Tablets..jpg', desc: 'Anti-inflammatory pain relief. 10 tablets' },
+      { id: 'p005', name: 'Vitamin D3 60k', price: 199, type: 'Tablet', img: 'https://cdn01.pharmeasy.in/dam/products_otc/J96673/genone-calgen-d3-60k-vitamin-d3-for-boosting-immunity-healthy-bones-and-strong-muscles-20-caps-2-1710155204.jpg', desc: 'Builds bone strength. 1 softgel' },
+      { id: 'p006', name: 'Antacid Suspension', price: 89, type: 'Syrup', img: 'https://karissakart.com/cdn/shop/files/liveasy-wellness-antacid-mint-flavour-sugar-free-bottle-of-200ml-oral-liquid-7-1695206780.webp?v=1738302633', desc: 'Relieves acidity. 120ml' },
+      { id: 'p007', name: 'Hydrocortisone Cream 1%', price: 149, type: 'Cream', img: 'https://5.imimg.com/data5/SELLER/Default/2023/2/EZ/SR/TT/140686703/hydrocortisone1.jpg', desc: 'Soothes itching & rashes. 15g' },
+      { id: 'p008', name: 'Eye Drops (TearCare)', price: 129, type: 'Drop', img: 'https://m.media-amazon.com/images/I/31HED3p5NrL._AC_UF1000,1000_QL80_.jpg', desc: 'Relieves dry eyes. 10ml' },
+      { id: 'p009', name: 'Insulin (Humalog) 10ml', price: 799, type: 'Injection', img: 'https://c8.alamy.com/comp/DM9J6B/humalog-insulin-lispro-10-ml-bottles-DM9J6B.jpg', desc: 'For diabetes management' },
+      { id: 'p010', name: 'Antifungal Ointment', price: 139, type: 'Ointment', img: 'https://tiimg.tistatic.com/fp/1/004/748/anti-fungal-cream-217.jpg', desc: 'Treats fungal infections. 20g' },
+      { id: 'p011', name: 'Cetirizine 10mg', price: 39, type: 'Tablet', img: 'https://thehealthpharmacy.co.uk/wp-content/uploads/2024/02/cetirizine.jpg', desc: 'Allergy relief. 10 tablets' },
+      { id: 'p012', name: 'Omeprazole 20mg', price: 119, type: 'Capsule', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKnrZw_g3TId7SqKouF64pO9glpWVEaE68Hw&s', desc: 'Acid reflux control. 14 capsules' },
+      { id: 'p013', name: 'Multivitamin Syrup', price: 179, type: 'Syrup', img: 'https://rukminim2.flixcart.com/image/480/640/xif0q/syrup/h/r/n/200-2-multivitamin-syrup-chahak-original-imahfzfrzjhekqas.jpeg?q=90', desc: 'Growth & immunity tonic. 200ml' },
+      { id: 'p014', name: 'Nasal Spray (AllerEase)', price: 159, type: 'Drop', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMXIXxgTOP7AvxF09ZVMnbizuB3sTRvmKlqQ&s', desc: 'Opens nasal passage. 15ml' },
+      { id: 'p015', name: 'Topical Antibiotic Cream', price: 169, type: 'Cream', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlB87ejiFB5A8GWv9DGWDJ_Jqrkw7WzwmOsg&s', desc: 'Prevents infection in cuts. 20g' },
+      { id: 'p016', name: 'Calcium + Magnesium', price: 229, type: 'Tablet', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUAZi2x5CZBsNseyAWQU3tqz5by4dqJaS_kg&s', desc: 'Bone health support. 30 tablets' },
+      { id: 'p017', name: 'Antiemetic Syrup', price: 129, type: 'Syrup', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNYj69F2TpMTKj5qfofcYr0cg-amM9XOZ3Zg&s', desc: 'Relieves nausea. 100ml' },
+      { id: 'p018', name: 'Saline Nasal Drops', price: 69, type: 'Drop', img: 'https://images.apollo247.in/pub/media/catalog/product/N/A/NAS0291_1-AUG23_1.jpg', desc: 'For infants & adults. 15ml' },
+      { id: 'p019', name: 'Antacid Tablet', price: 29, type: 'Tablet', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPVWilNWrKft0MA_oIMkhBnFe5b-513Nyu0w&s', desc: 'Relieves heartburn. 10 tablets' },
+      { id: 'p020', name: 'Wound Healing Ointment', price: 159, type: 'Ointment', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4vW1kRHvrDPX5zScXmyV3pKxq8Tk4w5MNrg&s', desc: 'Speeds up healing. 15g' },
+      { id: 'p021', name: 'Flu Vaccine (Single Dose)', price: 999, type: 'Injection', img: 'https://domf5oio6qrcr.cloudfront.net/medialibrary/14541/2b826b65-1121-4cd6-94d5-342ed06dee70.jpg', desc: 'Seasonal flu protection' },
+      { id: 'p022', name: 'Topical Analgesic Gel', price: 149, type: 'Cream', img: 'https://www.indiaathome.com.au/cdn/shop/files/Volini_Spray_75gm.png?v=1765380723', desc: 'Muscle pain relief. 30g' },
+      { id: 'p023', name: 'Omega-3 Capsules', price: 349, type: 'Capsule', img: 'https://5.imimg.com/data5/SELLER/Default/2024/8/442976372/FQ/EU/NQ/28754397/omega-3-capsule.png', desc: 'Heart & brain support. 30 capsules' },
+      { id: 'p024', name: 'Antiseptic Liquid', price: 89, type: 'Ointment', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFCRcctdTxnhxOSFls27e4KZPmL0ApWm9HQA&s', desc: 'For wound cleaning. 100ml' },
+    ];
+
+    const productsGrid = document.getElementById('productsGrid');
+    const searchBox = document.getElementById('searchBox');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const categoryList = document.getElementById('categoryList');
+    const resultCount = document.getElementById('resultCount');
+    const cartList = document.getElementById('cartList');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const cartCountEl = document.getElementById('cartCount');
+    const openCartBtn = document.getElementById('openCart');
+    const yearSpan = document.getElementById('year');
+
+    yearSpan.textContent = new Date().getFullYear();
+
+    let cart = {};
+
+    function formatPrice(n){
+      return '₹' + (n).toFixed(2);
+    }
+
+    function renderProducts(items){
+      productsGrid.innerHTML = '';
+      items.forEach(p=>{
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div style="position:relative">
+            <div class="badge">${p.type}</div>
+            <img loading="lazy" src="${p.img}" alt="${p.name}">
+          </div>
+          <div class="meta">
+            <div>
+              <h4>${p.name}</h4>
+              <p>${p.desc}</p>
+            </div>
+            <div class="tag">${p.type}</div>
+          </div>
+          <div class="price-row">
+            <div class="price">${formatPrice(p.price)}</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="add" data-id="${p.id}">Add</button>
+            </div>
+          </div>
+        `;
+        productsGrid.appendChild(card);
+      });
+      resultCount.textContent = items.length;
+    }
+
+    renderProducts(products);
+
+    function filterProducts(){
+      const q = searchBox.value.trim().toLowerCase();
+      const cat = categoryFilter.value;
+      const filtered = products.filter(p=>{
+        const matchesQ = p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.type.toLowerCase().includes(q);
+        const matchesCat = (cat === 'All' || cat === 'All categories' || cat === 'All') ? true : p.type === cat;
+        return matchesQ && matchesCat;
+      });
+      renderProducts(filtered);
+    }
+
+    searchBox.addEventListener('input', filterProducts);
+    categoryFilter.addEventListener('change', filterProducts);
+
+    categoryList.addEventListener('click', (e)=>{
+      const btn = e.target.closest('button');
+      if(!btn) return;
+      const cat = btn.dataset.cat || 'All';
+      categoryFilter.value = cat;
+      filterProducts();
+      Array.from(categoryList.querySelectorAll('button')).forEach(b=>b.style.background = '#f8fafc');
+      btn.style.background = 'linear-gradient(90deg,var(--accent),var(--accent-2))';
+      btn.style.color = '#fff';
+    });
+
+    productsGrid.addEventListener('click', (e)=>{
+      const btn = e.target.closest('button.add');
+      if(!btn) return;
+      const id = btn.dataset.id;
+      addToCart(id, 1);
+    });
+
+    function addToCart(id, qty=1){
+      const prod = products.find(p=>p.id === id);
+      if(!prod) return;
+      if(cart[id]) cart[id].qty += qty;
+      else cart[id] = { ...prod, qty };
+      renderCart();
+    }
+
+    function renderCart(){
+      cartList.innerHTML = '';
+      const keys = Object.keys(cart);
+      if(keys.length === 0){
+        cartList.innerHTML = '<div style="color:var(--muted)">Cart is empty — add medicines to get started.</div>';
+        cartTotalEl.textContent = formatPrice(0);
+        cartCountEl.textContent = '0';
+        return;
+      }
+      let total = 0;
+      let count = 0;
+      keys.forEach(k=>{
+        const it = cart[k];
+        total += it.qty * it.price;
+        count += it.qty;
+
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML = `
+          <img src="${it.img}" alt="${it.name}">
+          <div style="flex:1">
+            <div style="font-weight:700">${it.name}</div>
+            <div style="font-size:13px;color:var(--muted)">${it.type} • ${formatPrice(it.price)}</div>
+          </div>
+          <div style="text-align:right">
+            <div class="qty">
+              <button data-action="dec" data-id="${k}">−</button>
+              <div style="min-width:28px;text-align:center">${it.qty}</div>
+              <button data-action="inc" data-id="${k}">+</button>
+            </div>
+            <div style="margin-top:8px;font-weight:700">${formatPrice(it.qty * it.price)}</div>
+            <div style="margin-top:6px"><button data-action="remove" data-id="${k}" style="border:0;background:transparent;color:var(--danger);cursor:pointer">Remove</button></div>
+          </div>
+        `;
+        cartList.appendChild(row);
+      });
+
+      cartTotalEl.textContent = formatPrice(total);
+      cartCountEl.textContent = String(count);
+    }
+
+    cartList.addEventListener('click', (e)=>{
+      const btn = e.target.closest('button');
+      if(!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+      if(action === 'inc') { cart[id].qty++; renderCart(); }
+      if(action === 'dec') { cart[id].qty--; if(cart[id].qty <= 0) delete cart[id]; renderCart(); }
+      if(action === 'remove') { delete cart[id]; renderCart(); }
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+      if(Object.keys(cart).length === 0){
+        alert('Your cart is empty. Add medicines to checkout.');
+        return;
+      }
+      const total = cartTotalEl.textContent;
+      if(confirm('Proceed to checkout? Total: ' + total)){
+        alert('Thanks! Your order has been placed (demo).');
+        cart = {};
+        renderCart();
+      }
+    });
+
+    openCartBtn.addEventListener('click', ()=>{
+      document.querySelector('.cart').scrollIntoView({ behavior: 'smooth', block:'center' });
+    });
+
+    (function(){
+      const el = document.getElementById('heroTitle');
+      const original = el.dataset.text || el.textContent;
+    
+      el.innerHTML = '';
+      const chars = Array.from(original);
+      chars.forEach((ch, i) => {
+        const span = document.createElement('span');
+        span.textContent = ch;
+        span.dataset.index = i;
+        el.appendChild(span);
+      });
+
+      let ticking = false;
+      let scrambleTimers = [];
+
+      // start scramble on mousemove over heading - scramble neighbors around cursor
+      el.addEventListener('mousemove', (ev)=>{
+        const spans = el.querySelectorAll('span');
+        const bounds = el.getBoundingClientRect();
+        const x = ev.clientX - bounds.left;
+        // find approximate index by width proportion
+        const ratio = x / bounds.width;
+        let centerIndex = Math.floor(ratio * spans.length);
+        if(centerIndex < 0) centerIndex = 0;
+        if(centerIndex >= spans.length) centerIndex = spans.length - 1;
+
+        // scramble range
+        const range = 5;
+        for(let i = Math.max(0, centerIndex - range); i <= Math.min(spans.length-1, centerIndex + range); i++){
+          // create/refresh timer for this index
+          if(scrambleTimers[i]) clearTimeout(scrambleTimers[i]);
+          const sp = spans[i];
+          // animate scramble quickly then restore
+          let iterations = 10;
+          const interval = setInterval(()=>{
+            if(iterations-- <= 0){
+              clearInterval(interval);
+              sp.textContent = chars[i];
+            } else {
+              sp.textContent = randomChar();
+            }
+          }, 25);
+          // ensure we clear on next interaction
+          scrambleTimers[i] = setTimeout(()=>{ clearInterval(interval); sp.textContent = chars[i]; }, 25*12);
+        }
+      });
+
+      // on mouseleave: restore exactly original
+      el.addEventListener('mouseleave', ()=>{
+        const spans = el.querySelectorAll('span');
+        spans.forEach((s, idx)=>{
+          s.textContent = chars[idx];
+        });
+      });
+
+      // also add click-to-scramble (full)
+      el.addEventListener('click', ()=>{
+        const spans = el.querySelectorAll('span');
+        spans.forEach((s, idx)=>{
+          let total = 20 + Math.floor(Math.random()*30);
+          const tick = setInterval(()=>{
+            if(total-- <= 0){
+              s.textContent = chars[idx];
+              clearInterval(tick);
+            } else {
+              s.textContent = randomChar();
+            }
+          }, 30 + Math.floor(Math.random()*50));
+        });
+      });
+    })();
+
+    // keyboard accessibility: pressing Enter in search triggers filter
+    searchBox.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') filterProducts(); });
+
+    // initial cart render
+    renderCart();
+
+    // small accessibility: allow keyboard to add first product
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'a' && products.length) addToCart(products[0].id, 1);
+    });
+
+    // show count initially
+    resultCount.textContent = products.length;
+  </script>
+</body>
+</html>
